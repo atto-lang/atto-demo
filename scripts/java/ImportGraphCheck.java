@@ -23,7 +23,10 @@ public final class ImportGraphCheck {
         List<Path> paths = new ArrayList<>();
         try (var stream = Files.walk(root)) {
             stream.filter(Files::isRegularFile)
-                    .filter(path -> path.getFileName().toString().endsWith(".ores"))
+                    .filter(path -> {
+                        String name = path.getFileName().toString();
+                        return name.endsWith(".atto") || name.endsWith(".ores");
+                    })
                     .sorted()
                     .forEach(paths::add);
         }
