@@ -16,7 +16,7 @@ end
 
 define module closures as
 
-  pub fnc makeAdder(int base) -> IntFn {
+  pub fnc make_adder(int base) -> IntFn {
     return |value| -> {
       return base + value;
     };
@@ -25,10 +25,10 @@ define module closures as
 end
 
 pub routine main() -> void {
-  val IntFn addTen = closures.makeAdder(10);
+  val IntFn add_ten = closures.make_adder(10);
 
   stdio.println(math.factorial(5));
-  stdio.println(addTen(7));
+  stdio.println(add_ten(7));
 
   return;
 }

@@ -1,4 +1,4 @@
-fnc getLists() => Array<Array<int>> {
+fnc get_lists() => Array<Array<int>> {
   return arr[arr[1, 2], arr[3, 4]];
 }
 
@@ -7,17 +7,17 @@ struct Bag {
   pub name: String
 }
 
-fnc getBag() => Bag {
+fnc get_bag() => Bag {
   return Bag { values = arr[1, 2], name = "bag" };
 }
 
 pub fnc main() => void {
-  [val mut left, const right] = getLists();
+  [val mut left, const right] = get_lists();
   left[0] = 9;
   stdio.stdout.write(left[0]);
   stdio.stdout.write(right[0]);
 
-  {val mut values, const name} = getBag();
+  {val mut values, const name} = get_bag();
   values[1] = 8;
   stdio.stdout.write(values[1]);
   stdio.stdout.write(name);

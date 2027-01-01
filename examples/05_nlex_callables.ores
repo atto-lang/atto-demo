@@ -14,7 +14,7 @@ define module math as
 
 end
 
-nlex fnc makeOffsetter() : IntFn {
+nlex fnc make_offsetter() : IntFn {
   return |value| -> {
     return math::offset(value);
   };
@@ -32,7 +32,7 @@ pub routine main() : void {
     return math::offset(value) + outer_bias;
   };
 
-  val IntFn inherited_nlex = makeOffsetter();
+  val IntFn inherited_nlex = make_offsetter();
 
   stdio.stdout.write(math::factorial(5));
   stdio.stdout.write(":");

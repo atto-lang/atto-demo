@@ -16,7 +16,7 @@ Use it for:
 
 ```ores
 pub routine main() => void {
-  runApp();
+  run_app();
   return;
 }
 ```
@@ -50,7 +50,7 @@ A lambda is an anonymous first-class lexical closure.
 ```ores
 type IntFn = typeof fnc(int value) -> int;
 
-fnc makeAdder(int base) => IntFn {
+fnc make_adder(int base) => IntFn {
   return |value| -> {
     return base + value;
   };
