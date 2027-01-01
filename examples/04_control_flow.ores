@@ -10,7 +10,7 @@ fnc classify(int value) -> String {
   fi
 }
 
-fnc sumTo(int limit) -> int {
+fnc sum_to(int limit) -> int {
   let total = 0;
 
   for (let i = 0; i <= limit; i = i + 1) {
@@ -24,7 +24,7 @@ pub routine main() -> void {
   stdio.println(classify(-1));
   stdio.println(classify(0));
   stdio.println(classify(1));
-  stdio.println(sumTo(10));
+  stdio.println(sum_to(10));
 
   return;
 }
