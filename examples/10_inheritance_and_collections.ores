@@ -25,7 +25,7 @@ end
 
 pub routine main() -> void {
   let answer = math.add(1, 2);
-  answer = answer + 4;
+  set answer <- answer + 4;
 
   val values = arr[answer, 9];
   val person = obj{name: "oreslang"};

@@ -12,7 +12,7 @@ define module app as
       }
     }
 
-    return Box { value = 7 };
+    return Box { set value <- 7 };
   }
 
   routine prove_nested_interface() => void {

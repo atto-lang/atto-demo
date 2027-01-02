@@ -3,7 +3,7 @@ namespace break_continue_demo;
 pub routine main() => void {
   let total = 0;
 
-  for (let i = 0; i < 8; i = i + 1) {
+  for (let i = 0; i < 8; set i <- i + 1) {
     if i == 2; do
       continue;
     fi
@@ -12,7 +12,7 @@ pub routine main() => void {
       break;
     fi
 
-    total = total + i;
+    set total <- total + i;
   }
 
   stdio.println(total);
