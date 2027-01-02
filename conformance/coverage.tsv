@@ -1,4 +1,6 @@
 # id	path	track	mode	capability	evidence
+starter-scalar-42	examples/scalar-42.atto	starter	run	arithmetic	not-attested
+starter-functions-and-stdio	examples/functions-and-stdio.atto	starter	run	functions-and-stdio	not-attested
 legacy-hello	examples/00_hello.ores	legacy	run	hello	not-attested
 legacy-modules-namespaces-callables	examples/01_modules_namespaces_callables.ores	legacy	run	modules-namespaces-callables	not-attested
 legacy-structural-types	examples/02_structural_types.ores	legacy	run	structural-types	not-attested
