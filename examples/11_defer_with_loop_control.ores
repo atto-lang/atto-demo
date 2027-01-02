@@ -5,7 +5,7 @@ pub routine main() => void {
     stdio.stdout.write("routine-defer;");
   };
 
-  for (let i = 0; i < 4; i = i + 1) {
+  for (let i = 0; i < 4; set i <- i + 1) {
     defer || -> {
       stdio.stdout.write("loop-defer;");
     };

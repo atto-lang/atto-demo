@@ -3,8 +3,8 @@ namespace nested_loop_control_demo;
 pub routine main() => void {
   let visits = 0;
 
-  for (let outer = 0; outer < 3; outer = outer + 1) {
-    for (let inner = 0; inner < 5; inner = inner + 1) {
+  for (let outer = 0; outer < 3; set outer <- outer + 1) {
+    for (let inner = 0; inner < 5; set inner <- inner + 1) {
       if inner == 1; do
         continue;
       fi
@@ -13,7 +13,7 @@ pub routine main() => void {
         break;
       fi
 
-      visits = visits + 1;
+      set visits <- visits + 1;
     }
   }
 

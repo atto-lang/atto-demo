@@ -13,8 +13,8 @@ fnc classify(int value) -> String {
 fnc sum_to(int limit) -> int {
   let total = 0;
 
-  for (let i = 0; i <= limit; i = i + 1) {
-    total = total + i;
+  for (let i = 0; i <= limit; set i <- i + 1) {
+    set total <- total + i;
   }
 
   return total;
