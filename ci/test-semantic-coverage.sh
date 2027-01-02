@@ -10,7 +10,7 @@ git -C "$repo" init -q
 git -C "$repo" config user.name "Coverage test"
 git -C "$repo" config user.email "coverage@example.invalid"
 printf 'a%.0s' {1..40} > "$repo/SOURCE_REF"; printf '\n' >> "$repo/SOURCE_REF"
-for path in examples/00_hello.ores examples/features/01_async.ores examples/features/imports/main.ores examples/features/imports/math.ores examples/features/negatives/bad.ores examples/keywords/01_keyword.ores examples/experimental/01_future.ores; do
+for path in examples/starter.atto examples/00_hello.ores examples/features/01_async.ores examples/features/imports/main.ores examples/features/imports/math.ores examples/features/negatives/bad.ores examples/keywords/01_keyword.ores examples/experimental/01_future.ores; do
   printf 'test fixture\n' > "$repo/$path"
 done
 pin="$(printf 'b%.0s' {1..40})"
@@ -18,6 +18,7 @@ printf 'async\texamples/features/01_async.ores\t%s\trun\tok\nimport\texamples/fe
 printf 'keyword\texamples/keywords/01_keyword.ores\t%s\trun\tok\n' "$pin" > "$repo/examples/keywords/manifest.tsv"
 cat > "$repo/conformance/coverage.tsv" <<'CATALOG'
 # id	path	track	mode	capability	evidence
+starter-basic	examples/starter.atto	starter	run	hello	not-attested
 legacy-hello	examples/00_hello.ores	legacy	run	hello	not-attested
 feature-async	examples/features/01_async.ores	feature	run	async	not-attested
 feature-import-main	examples/features/imports/main.ores	feature	import-graph	import	not-attested
@@ -50,5 +51,7 @@ sed 's/feature-async.*$/feature-async\texamples\/features\/01_async.ores\tfeatur
 sed 's/\trun\tok/\tunknown\tok/' "$repo/examples/keywords/manifest.tsv" > "$tmp/edit"; cp "$tmp/edit" "$repo/examples/keywords/manifest.tsv"; bad invalid-manifest
 sed 's/\tbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t/\tbogus\t/g' "$repo/examples/features/manifest.tsv" > "$tmp/edit"; cp "$tmp/edit" "$repo/examples/features/manifest.tsv"; bad invalid-pin
 ln -s 00_hello.ores "$repo/examples/link.ores"; printf 'legacy-link\texamples/link.ores\tlegacy\trun\tlink\tnot-attested\n' >> "$repo/conformance/coverage.tsv"; git -C "$repo" add -A; bad symlink
-printf 'duplicate\n' > "$repo/examples/00_hello.atto"; printf 'legacy-hello-atto\texamples/00_hello.atto\tlegacy\trun\thello\tnot-attested\n' >> "$repo/conformance/coverage.tsv"; git -C "$repo" add -A; bad extension-collision
-echo 'SEMANTIC_COVERAGE_NEGATIVE_TESTS_PASS scenarios=10'
+printf 'duplicate\n' > "$repo/examples/00_hello.atto"; printf 'legacy-hello-atto\texamples/00_hello.atto\tstarter\trun\thello\tnot-attested\n' >> "$repo/conformance/coverage.tsv"; git -C "$repo" add -A; bad extension-collision
+sed 's/starter-basic.*$/starter-basic\texamples\/starter.atto\tlegacy\trun\thello\tnot-attested/' "$repo/conformance/coverage.tsv" > "$tmp/edit"
+cp "$tmp/edit" "$repo/conformance/coverage.tsv"; bad starter-wrong-track
+echo 'SEMANTIC_COVERAGE_NEGATIVE_TESTS_PASS scenarios=11'

@@ -64,8 +64,11 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   [[ -z "${stems[$stem]+present}" ]] || fail "ambiguous .atto/.ores stems: $stem"
   stems["$stem"]=1
   case "$track" in
+    starter)
+      [[ "$path" == examples/*.atto && "$path" != examples/*/* && "$mode" == run ]] || fail "starter track/mode: $id"
+      ;;
     legacy)
-      [[ "$path" == examples/* && "$path" != examples/*/* && "$mode" == run ]] || fail "legacy track/mode: $id"
+      [[ "$path" == examples/*.ores && "$path" != examples/*/* && "$mode" == run ]] || fail "legacy track/mode: $id"
       ;;
     feature)
       [[ "$path" == examples/features/* ]] || fail "feature scope: $id"
